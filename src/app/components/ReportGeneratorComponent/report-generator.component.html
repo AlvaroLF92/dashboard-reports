@@ -1,0 +1,35 @@
+<div class="report-generator-container">
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="downloadPDF()"
+    [disabled]="pages.length === 0"
+  >
+    Descargar Informe PDF
+  </button>
+
+  <button
+    mat-raised-button
+    color="accent"
+    (click)="sendReportByEmail()"
+    [disabled]="pages.length === 0 || isSendingEmail"
+  >
+    {{ isSendingEmail ? "Enviando..." : "Enviar Informe por Correo" }}
+  </button>
+
+  <div *ngIf="pages.length === 0">
+    <p>No hay páginas en el informe.</p>
+  </div>
+
+  <div *ngFor="let page of pages; let i = index" class="report-page-preview">
+    <div class="report-page">
+      <h2>Análisis {{ i + 1 }}</h2>
+      <p>
+        <strong>Fecha inicio:</strong> {{ page.startDate | date : "shortDate" }}
+      </p>
+      <p><strong>Fecha fin:</strong> {{ page.endDate | date : "shortDate" }}</p>
+      <p><strong>Análisis:</strong> {{ page.analysisType.toUpperCase() }}</p>
+      <img [src]="page.image" alt="Gráfica del análisis" />
+    </div>
+  </div>
+</div>

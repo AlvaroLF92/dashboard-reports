@@ -1,0 +1,238 @@
+<mat-card>
+  <mat-card-title>Dashboard de Análisis</mat-card-title>
+
+  <app-timer (timerCompleted)="onTimerCompleted()"></app-timer>
+  <app-file-uploader (dataLoaded)="onDataLoaded($event)"></app-file-uploader>
+
+  <div *ngIf="showNotification" class="notification">
+    Datos cargados correctamente.
+  </div>
+
+  <div
+    class="filters-container"
+    style="display: flex; gap: 16px; flex-wrap: wrap"
+  >
+    <!-- Fecha inicio -->
+    <mat-form-field appearance="outline" style="flex: 1 1 200px">
+      <mat-label>Fecha inicio</mat-label>
+      <input
+        matInput
+        [matDatepicker]="startPicker"
+        [(ngModel)]="selectedStartDate"
+        (dateChange)="runAnalysis(selectedAnalysis)"
+        [min]="minDate"
+        [max]="maxDate"
+        [matDatepickerFilter]="dateFilter"
+      />
+      <mat-datepicker-toggle
+        matSuffix
+        [for]="startPicker"
+      ></mat-datepicker-toggle>
+      <mat-datepicker #startPicker></mat-datepicker>
+    </mat-form-field>
+
+    <!-- Fecha fin -->
+    <mat-form-field appearance="outline" style="flex: 1 1 200px">
+      <mat-label>Fecha fin</mat-label>
+      <input
+        matInput
+        [matDatepicker]="endPicker"
+        [(ngModel)]="selectedEndDate"
+        (dateChange)="runAnalysis(selectedAnalysis)"
+        [min]="minDate"
+        [max]="maxDate"
+        [matDatepickerFilter]="dateFilter"
+      />
+      <mat-datepicker-toggle
+        matSuffix
+        [for]="endPicker"
+      ></mat-datepicker-toggle>
+      <mat-datepicker #endPicker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <div
+    class="analysis-buttons"
+    style="margin: 16px 0; display: flex; gap: 12px; flex-wrap: wrap"
+  >
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="runAnalysis('country')"
+      [disabled]="!dataSource.length"
+      [class.active]="selectedAnalysis === 'country'"
+    >
+      País
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="runAnalysis('saleType')"
+      [disabled]="!dataSource.length"
+      [class.active]="selectedAnalysis === 'saleType'"
+    >
+      Tipo de venta
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="runAnalysis('team')"
+      [disabled]="!dataSource.length"
+      [class.active]="selectedAnalysis === 'team'"
+    >
+      Equipos
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="runAnalysis('language')"
+      [disabled]="!dataSource.length"
+      [class.active]="selectedAnalysis === 'language'"
+    >
+      Idioma
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="runAnalysis('time')"
+      [disabled]="!dataSource.length"
+      [class.active]="selectedAnalysis === 'time'"
+    >
+      Tendencias en el tiempo
+    </button>
+  </div>
+
+  <!-- Gráficos -->
+  <div
+    *ngIf="selectedAnalysis === 'country'"
+    class="chart-container"
+    id="chart-country"
+  >
+    <ngx-charts-bar-vertical
+      [results]="chartData"
+      scheme="cool"
+      [xAxis]="true"
+      [yAxis]="true"
+      [legend]="false"
+      [showDataLabel]="true"
+      [animations]="true"
+      [tooltipDisabled]="true"
+    >
+    </ngx-charts-bar-vertical>
+  </div>
+
+  <div
+    *ngIf="selectedAnalysis === 'saleType'"
+    class="chart-container"
+    id="chart-saleType"
+  >
+    <ngx-charts-pie-chart
+      [results]="chartData"
+      scheme="vivid"
+      [legend]="true"
+      [labels]="true"
+      [doughnut]="false"
+      [animations]="true"
+      [tooltipDisabled]="true"
+    >
+    </ngx-charts-pie-chart>
+  </div>
+
+  <div
+    *ngIf="selectedAnalysis === 'team'"
+    class="chart-container"
+    id="chart-team"
+  >
+    <ngx-charts-bar-horizontal
+      [results]="chartData"
+      scheme="cool"
+      [xAxis]="true"
+      [yAxis]="true"
+      [legend]="false"
+      [showDataLabel]="true"
+      [animations]="true"
+      [tooltipDisabled]="true"
+    >
+    </ngx-charts-bar-horizontal>
+  </div>
+
+  <div
+    *ngIf="selectedAnalysis === 'language'"
+    class="chart-container"
+    id="chart-language"
+  >
+    <ngx-charts-bar-vertical
+      [results]="chartData"
+      scheme="vivid"
+      [xAxis]="true"
+      [yAxis]="true"
+      [legend]="false"
+      [showDataLabel]="true"
+      [animations]="true"
+      [tooltipDisabled]="true"
+    >
+    </ngx-charts-bar-vertical>
+  </div>
+
+  <div
+    *ngIf="selectedAnalysis === 'time'"
+    class="chart-container"
+    id="chart-time"
+  >
+    <ngx-charts-line-chart
+      [results]="chartData"
+      scheme="cool"
+      [xAxis]="true"
+      [yAxis]="true"
+      [legend]="false"
+      [autoScale]="true"
+      [animations]="true"
+      [tooltipDisabled]="true"
+    >
+    </ngx-charts-line-chart>
+  </div>
+
+  <div class="add-report-button" style="margin-top: 16px">
+    <button
+      mat-raised-button
+      color="accent"
+      (click)="captureActiveChartAndAddToReport()"
+      [disabled]="!selectedAnalysis || chartData.length === 0"
+    >
+      Agregar análisis actual al informe
+    </button>
+  </div>
+
+  <div
+    class="report-generation-buttons"
+    style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap"
+  >
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="!selectedStartDate"
+      (click)="generateFullReport('day', selectedStartDate!)"
+    >
+      Generar reporte diario
+    </button>
+
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="!selectedStartDate"
+      (click)="generateFullReport('month', selectedStartDate!)"
+    >
+      Generar reporte mensual
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="!selectedStartDate"
+      (click)="cleanReportPages()"
+    >
+      Limpiar lista de análisis
+    </button>
+  </div>
+
+  <app-report [pages]="reportPages"></app-report>
+</mat-card>

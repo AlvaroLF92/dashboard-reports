@@ -1,0 +1,16 @@
+<div class="timer-container mat-elevation-z2">
+  <button mat-raised-button color="primary" (click)="toggleTimer()" class="timer-button">
+    <span class="timer-label">Tiempo restante para el informe diario:</span>
+    <span class="timer-time">{{ timerMinutes }}:{{ timerSeconds | number:'2.0' }}</span>
+    <span class="timer-action">({{ timerRunning ? 'Detener' : 'Iniciar' }})</span>
+  </button>
+
+  <button
+    mat-stroked-button
+    color="accent"
+    (click)="openSetTimerDialog()"
+    [disabled]="timerRunning"
+  >
+    Configurar tiempo
+  </button>
+</div>

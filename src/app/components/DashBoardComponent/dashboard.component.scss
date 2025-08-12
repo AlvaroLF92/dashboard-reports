@@ -1,0 +1,142 @@
+mat-card {
+  max-width: 900px;
+  padding: 0.5rem; /* Menor padding para evitar que se vea muy grande */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Stretch para que los hijos usen todo el ancho */
+  gap: 1.5rem;
+}
+
+mat-card-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: center;
+  color: #3f51b5;
+}
+
+.notification {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  background-color: #e8f5e9;
+  border: 1px solid #4caf50;
+  border-radius: 4px;
+  color: #2e7d32;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Contenedor para filtros y botones de fecha */
+.filters-container {
+  display: flex;
+  width: 40rem;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap; /* Para pantallas pequeñas que no quepan en una línea */
+  margin-bottom: 1rem;
+}
+
+.filters-container mat-form-field {
+  width: 180px; /* Ancho fijo para inputs */
+  min-width: 150px;
+}
+
+.filters-container button {
+  align-self: center;
+  height: 40px;
+}
+
+/* Botones de análisis */
+.analysis-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.analysis-buttons button {
+  min-width: 180px;
+  height: 40px;
+}
+
+/* Contenedores de gráficos */
+.chart-container {
+  max-width: 850px;
+  width: 100%;
+  min-height: 400px; /* un poco más alto */
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Quitar overflow hidden para no recortar */
+  /* overflow: hidden; */
+  background: #fafafa;
+  border-radius: 6px;
+  padding: 1rem;
+  box-shadow: inset 0 0 5px #ddd;
+}
+
+ngx-charts-bar-vertical,
+ngx-charts-bar-horizontal,
+ngx-charts-line-chart,
+ngx-charts-tree-map,
+ngx-charts-pie-chart {
+  width: 100% !important;
+  height: 400px !important;
+  display: block;
+  /* quitar padding y margin para evitar que reduzcan el área útil */
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Tipografía y estilo para ejes y etiquetas */
+::ng-deep .ngx-charts text {
+  font-size: 12px !important;
+  fill: #555 !important;
+}
+
+::ng-deep .ngx-charts .axis path,
+::ng-deep .ngx-charts .axis line {
+  stroke: #ccc !important;
+}
+
+::ng-deep .ngx-charts .bar {
+  filter: none !important;
+}
+
+::ng-deep .ngx-charts .cell {
+  stroke: #fff !important;
+  stroke-width: 1px !important;
+}
+
+::ng-deep .ngx-charts .cell text {
+  fill: white !important;
+  font-weight: bold;
+}
+
+/* Texto descriptivo debajo del gráfico de ingreso promedio */
+p {
+  text-align: center;
+  font-style: italic;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+  color: #444;
+}
+
+/* Botón agregar análisis */
+.add-report-button {
+  margin: 1rem auto;
+  display: flex;
+  justify-content: center;
+}
+
+.add-report-button button {
+  min-width: 220px;
+  height: 40px;
+}
