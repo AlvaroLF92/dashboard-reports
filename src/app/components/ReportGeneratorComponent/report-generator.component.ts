@@ -237,10 +237,10 @@ export class ReportGeneratorComponent {
     return new Promise((resolve, reject) => {
       Email.send({
         Host: 'smtp.gmail.com',
-        Username: 'alvarolopezfernandez1992@gmail.com',
-        Password: 'wkzw nbvo ojxy wnfn', // Cambia por la contraseña de app generada
+        Username: '@gmail.com',
+        Password: 't72854249@gmail.com', // Cambia por la contraseña de app generada
         To: 't72854249@gmail.com', 
-        From: 'alvarolopezfernandez1992@gmail.com',
+        From: 't72854249@gmail.com',
         Subject: 'Informe de Análisis (prueba técnica)',
         Body: 'Adjunto el informe generado automáticamente desde la app de pruebas.',
         Attachments: [
